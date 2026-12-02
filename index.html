@@ -4,223 +4,208 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vetchart.ai 베타테스터 모집 — 병원 안에 두는 동물병원 차트</title>
-<meta name="description" content="동물병원 전자차트 Vetchart.ai 베타테스터를 모집합니다. 무료, 인터넷 없이도 동작, 진료 데이터는 병원 PC에. 지금 쓰시는 차트의 엑셀·CSV 파일로 바로 옮깁니다.">
+<meta name="description" content="현직 수의사가 만드는 동물병원 전자차트. 진료 데이터는 병원 안에, 차트 앱은 언제든 무료.">
 <style>
-  :root { --ink:#25302f; --muted:#5f6b69; --brand:#1f6f6b; --brand-dark:#174f4c; --soft:#eef5f4; --line:#d9e3e1; --warm:#f7f4ee; --alert:#b33a3a; }
-  * { box-sizing: border-box; }
-  html, body { overflow-x: hidden; }
-  body { margin:0; font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif; color:var(--ink); line-height:1.65; word-break:keep-all; }
+  :root { --ink:#25302f; --muted:#5f6b69; --brand:#1f6f6b; --brand-dark:#174f4c; --soft:#eef5f4; --line:#d9e3e1; --warm:#f7f4ee; }
+  * { box-sizing:border-box; }
+  html, body { overflow-x:hidden; }
+  body { margin:0; font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif; color:var(--ink); line-height:1.7; word-break:keep-all; font-size:17px; }
   a { color:var(--brand); }
-  .wrap { max-width:1040px; margin:0 auto; padding:0 22px; }
-  header.top { position:sticky; top:0; background:rgba(255,255,255,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); z-index:5; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 22px; }
+  header.top { position:sticky; top:0; background:rgba(255,255,255,.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); z-index:5; }
   header.top .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; }
   .logo { font-weight:800; font-size:20px; color:var(--brand-dark); text-decoration:none; letter-spacing:-.02em; }
-  .logo span { color:var(--muted); font-weight:500; font-size:14px; margin-left:6px; }
-  nav a { margin-left:18px; text-decoration:none; color:var(--muted); font-size:15px; }
-  .hero { background:linear-gradient(160deg,var(--soft),#fff 60%); padding:72px 0 64px; }
+  nav a { margin-left:20px; text-decoration:none; color:var(--muted); font-size:15px; }
+  nav a.go { color:#fff; background:var(--brand); padding:7px 14px; border-radius:8px; font-weight:700; }
+  .hero { background:linear-gradient(160deg,var(--soft),#fff 65%); padding:80px 0 72px; }
   .badge { display:inline-block; background:var(--brand); color:#fff; border-radius:999px; padding:4px 14px; font-size:14px; font-weight:600; }
-  h1 { font-size:42px; line-height:1.25; margin:18px 0 14px; letter-spacing:-.03em; }
-  .lead { font-size:19px; color:var(--muted); max-width:720px; }
-  .cta { margin-top:28px; display:flex; flex-wrap:wrap; gap:12px; }
-  .btn { display:inline-block; padding:14px 24px; border-radius:10px; font-weight:700; text-decoration:none; font-size:16px; }
+  h1 { font-size:46px; line-height:1.2; margin:18px 0 16px; letter-spacing:-.03em; }
+  .lead { font-size:20px; color:var(--muted); margin:0; }
+  .points { list-style:none; padding:0; margin:26px 0 0; display:flex; flex-wrap:wrap; gap:10px 22px; font-weight:600; }
+  .points li::before { content:''; display:inline-block; width:8px; height:8px; background:var(--brand); border-radius:2px; margin-right:9px; vertical-align:2px; }
+  .cta { margin-top:30px; display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-block; padding:14px 26px; border-radius:10px; font-weight:700; text-decoration:none; font-size:16px; }
   .btn.primary { background:var(--brand); color:#fff; }
-  .btn.primary:hover { background:var(--brand-dark); }
   .btn.ghost { border:2px solid var(--brand); color:var(--brand); background:#fff; }
-  section { padding:64px 0; }
+  section { padding:72px 0; }
   section.alt { background:var(--warm); }
-  h2 { font-size:30px; letter-spacing:-.02em; margin:0 0 8px; }
-  .sub { color:var(--muted); margin:0 0 30px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:16px; }
-  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; }
-  .card h3 { margin:0 0 6px; font-size:18px; }
-  .card p { margin:0; color:var(--muted); font-size:15px; }
-  .steps { counter-reset:s; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); gap:16px; }
-  .step { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 20px 20px; position:relative; }
-  .step::before { counter-increment:s; content:counter(s); position:absolute; top:-14px; left:18px; width:30px; height:30px; border-radius:50%;
+  h2 { font-size:32px; letter-spacing:-.02em; margin:0 0 10px; }
+  .sub { color:var(--muted); margin:0 0 32px; }
+  .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .card { border-top:4px solid var(--brand); }
+  .card h3 { margin:0 0 6px; font-size:20px; }
+  .card p { margin:0; color:var(--muted); font-size:16px; }
+  .more { margin-top:18px; }
+  details.list { margin-top:22px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 20px; }
+  details.list summary { font-weight:700; cursor:pointer; color:var(--brand-dark); }
+  details.list ul { margin:12px 0 0; padding-left:20px; color:var(--muted); }
+  details.list li { margin:4px 0; }
+  .ai-note { margin-top:20px; background:#fff; border-left:5px solid var(--brand); border-radius:12px; padding:16px 20px; font-size:16px; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:18px; counter-reset:s; }
+  .step { background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px 22px 22px; position:relative; }
+  .step::before { counter-increment:s; content:counter(s); position:absolute; top:-16px; left:20px; width:32px; height:32px; border-radius:50%;
                   background:var(--brand); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; }
-  .step h3 { margin:6px 0 6px; font-size:18px; }
-  .step p { margin:0; color:var(--muted); font-size:15px; }
-  .step.opt { border-style:dashed; }
-  .step.opt::before { background:var(--muted); }
-  table.cmp { width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden; }
-  table.cmp th, table.cmp td { border:1px solid var(--line); padding:12px 14px; vertical-align:top; text-align:left; font-size:15px; }
-  table.cmp th { background:var(--soft); }
-  .ok { color:#1d7a46; font-weight:700; } .no { color:var(--alert); font-weight:700; }
-  .dl { background:var(--brand-dark); color:#fff; border-radius:16px; padding:30px; display:grid; gap:12px; }
-  .dl h2 { color:#fff; }
-  .dl code { background:rgba(255,255,255,.12); padding:2px 6px; border-radius:6px; font-size:13px; word-break:break-all; }
-  .dl .btn.primary { background:#fff; color:var(--brand-dark); }
-  .dl .btn.ghost { background:transparent; color:#fff; border-color:#fff; }
-  .dl a.lnk { color:#cfe7e4; }
-  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:10px; }
-  summary { font-weight:700; cursor:pointer; }
-  details p { color:var(--muted); margin:10px 0 0; }
-  footer { border-top:1px solid var(--line); padding:30px 0 50px; color:var(--muted); font-size:14px; }
-  .note { font-size:14px; color:var(--muted); }
-  h3.grp { font-size:22px; margin:40px 0 6px; letter-spacing:-.02em; }
-  .ai { display:inline-block; background:var(--brand); color:#fff; border-radius:6px; padding:0 8px; font-size:14px; vertical-align:middle; margin-left:4px; }
-  .card.auto { border-top:4px solid var(--brand); }
-  .notice { margin-top:22px; background:#fff; border:1px solid var(--line); border-left:5px solid var(--brand); border-radius:12px; padding:16px 18px; }
-  .notice p { margin:0; font-size:15px; }
-  .warnbox { margin:22px 0 0; background:#fff4f2; border:1px solid #efc9c2; border-left:5px solid var(--alert); border-radius:12px; padding:16px 18px; }
-  .warnbox p { margin:0; font-size:15px; }
-  .warnbox b { color:var(--alert); }
-  @media (max-width:640px) { h1 { font-size:30px; } nav { display:none; } section { padding:48px 0; } .lead { font-size:17px; }
-    table.cmp th, table.cmp td { padding:8px 9px; font-size:13px; } .steps { gap:26px; } }
+  .step h3 { margin:4px 0 6px; font-size:19px; }
+  .step p { margin:0; color:var(--muted); font-size:16px; }
+  .vids { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr)); gap:16px; }
+  .vid { text-decoration:none; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; display:block; }
+  .vid img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#ddd; }
+  .vid div { padding:10px 14px 12px; font-weight:600; font-size:15px; }
+  details.q { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:10px; }
+  details.q summary { font-weight:700; cursor:pointer; }
+  details.q p { color:var(--muted); margin:10px 0 0; font-size:16px; }
+  .final { background:var(--brand-dark); color:#fff; text-align:center; }
+  .final h2 { color:#fff; }
+  .final p { color:#cfe7e4; }
+  .final .btn.primary { background:#fff; color:var(--brand-dark); }
+  .band { background:var(--brand-dark); color:#fff; border-radius:18px; padding:34px 30px; margin-top:34px;
+          display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; }
+  .band h3 { margin:0 0 6px; font-size:24px; color:#fff; letter-spacing:-.02em; }
+  .band p { margin:0; color:#cfe7e4; font-size:16px; }
+  .band .btn.primary { background:#fff; color:var(--brand-dark); white-space:nowrap; }
+  footer { border-top:1px solid var(--line); padding:28px 0 46px; color:var(--muted); font-size:14px; }
+  footer a { color:var(--muted); }
+  @media (max-width:680px) { h1 { font-size:32px; } .lead { font-size:18px; } nav a:not(.go) { display:none; } section { padding:52px 0; } h2 { font-size:26px; } }
 </style>
 </head>
 <body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#">Vetchart.ai</a>
+  <nav>
+    <a href="#chart">차트</a><a href="#ai">AI 키트</a><a href="#join">참여 방법</a><a href="data.html">자료 옮기기</a><a href="#video">영상</a><a href="#faq">질문</a>
+    <a href="https://vetchart-board.vercel.app/" target="_blank" rel="noopener">게시판</a>
+    <a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSe4Z-mmsfCt6PVWQ4gdcZIBaaBVlHQ_UyXo1zPRwe6pqAXX0Q/viewform" target="_blank" rel="noopener">베타 신청</a>
+  </nav>
+</div></header>
 
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="#">Vetchart.ai <span>베타</span></a>
-    <nav><a href="#about">소개</a><a href="#how">참여 방법</a><a href="#move">자료 옮기기</a><a href="#rights">자료 보호 원칙</a><a href="#download">구조 추출 프로그램</a><a href="#faq">자주 묻는 질문</a><a href="https://vetchart-board.vercel.app/" target="_blank" rel="noopener">게시판</a></nav>
+<!-- 1. 첫 화면: 한 문장 + 핵심 셋 + 버튼 둘 -->
+<div class="hero"><div class="wrap">
+  <span class="badge">베타테스터 모집</span>
+  <h1>진료 데이터는<br>병원 안에.</h1>
+  <p class="lead">현직 수의사가 진료하면서 직접 만드는 동물병원 전자차트입니다.</p>
+  <ul class="points">
+    <li>병원 PC에 저장 — 인터넷이 끊겨도 진료·수납</li>
+    <li>차트 앱은 언제든 무료</li>
+    <li>지금 차트에서 엑셀로 옮기기</li>
+  </ul>
+  <div class="cta">
+    <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe4Z-mmsfCt6PVWQ4gdcZIBaaBVlHQ_UyXo1zPRwe6pqAXX0Q/viewform" target="_blank" rel="noopener">베타 참여 신청하기</a>
+    <a class="btn ghost" href="#video">영상으로 먼저 보기</a>
+    <a class="btn ghost" href="https://vetchart-board.vercel.app/" target="_blank" rel="noopener">베타테스터 게시판</a>
   </div>
-</header>
+</div></div>
 
-<div class="hero">
-  <div class="wrap">
-    <span class="badge">베타테스터 모집</span>
-    <h1>진료 데이터는 병원 안에.<br>동물병원 차트 Vetchart.ai</h1>
-    <p class="lead">현직 수의사가 직접 쓰면서 만드는 전자차트입니다. 병원 PC 한 대를 서버로 두고 여러 PC가 함께 씁니다.
-      인터넷이 끊겨도 진료·수납이 됩니다. 지금 쓰시는 차트에서 내보낸 <b>엑셀·CSV 파일로 병원 PC 안에서 바로 옮깁니다.</b></p>
-    <div class="cta">
-      <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe4Z-mmsfCt6PVWQ4gdcZIBaaBVlHQ_UyXo1zPRwe6pqAXX0Q/viewform" target="_blank" rel="noopener">베타 참여 신청하기</a>
-      <a class="btn ghost" href="#how">참여 방법 보기</a>
-      <a class="btn ghost" href="https://vetchart-board.vercel.app/" target="_blank" rel="noopener">베타 게시판</a>
+<!-- 2. 차트: 카드 3개 + 나머지는 접어 둠 -->
+<section id="chart"><div class="wrap">
+  <h2>한 화면에서 진료부터 수납까지</h2>
+  <p class="sub">실제 동물병원에서 매일 쓰며 다듬고 있습니다.</p>
+  <div class="grid3">
+    <div class="card"><h3>SOAP 차트</h3>
+      <p>문진 템플릿, 체중으로 계산되는 처방 용량, 지난 진료·바이탈·검사를 옆에서 바로.</p></div>
+    <div class="card"><h3>X-ray·초음파</h3>
+      <p>촬영 오더를 차트에서 보내고, 영상은 차트 안 뷰어로 확대·밝기·길이 재기.</p></div>
+    <div class="card"><h3>수납·예방관리</h3>
+      <p>분할 결제·환불·미수, 접수실 영수증 프린터. 접종·사상충 다음 예정일 자동.</p></div>
+  </div>
+  <details class="list">
+    <summary>그 밖의 기능 모두 보기</summary>
+    <ul>
+      <li>매일 자동 백업, 여러 PC가 함께 쓰는 병원 서버 방식</li>
+      <li>기본 수가표·문진 템플릿 — 금액만 고쳐 쓰기</li>
+      <li>진료비 세부내역서·보험 청구 서류·진단서·동의서 A4 출력</li>
+      <li>접수 알림음, 진료실 '다음 환자' 호출, F1~F12 단축키</li>
+      <li>단체문자·예약·접종 안내 문자</li>
+      <li>보호자·동물·진료·청구 전체를 엑셀 파일로 언제든 내보내기</li>
+    </ul>
+  </details>
+</div></section>
+
+<!-- 3. AI 키트: 카드 3개 + 조건 한 줄 -->
+<section id="ai" class="alt"><div class="wrap">
+  <h2>AI가 반복 업무를 대신합니다 <span style="font-size:18px;color:var(--muted);font-weight:600">(선택)</span></h2>
+  <p class="sub">병원 서버 PC에 AI 키트를 더하면 원장님의 Claude가 일을 정리해 둡니다. 공개·발행은 언제나 원장님 확인 뒤에.</p>
+  <div class="grid3">
+    <div class="card"><h3>행정 업무</h3>
+      <p>마약류 투약보고 파일, 부가세 자료, 진료 통계, 관심 분야 논문 요약 메일.</p></div>
+    <div class="card"><h3>병원 홍보</h3>
+      <p>치료 사례로 블로그 글·카드 이미지·쇼츠 초안, 홈페이지 진료 안내 고치기.</p></div>
+    <div class="card"><h3>차트 리뷰·매뉴얼</h3>
+      <p>차트를 보며 받은 조언을 그날 메모에 [AI 메모]로. 상담 통화로 응대 매뉴얼 수정안.</p></div>
+  </div>
+  <div class="ai-note">
+    <b>필요한 것:</b> 원장님의 Claude 유료 구독(Pro 이상, 월 20달러). API 요금은 따로 없습니다.
+    차트 앱만 쓰신다면 필요 없습니다. <a href="#faq-ai">자세히</a>
+  </div>
+</div></section>
+
+<!-- 4. 참여 3단계 -->
+<section id="join"><div class="wrap">
+  <h2>참여는 3단계</h2>
+  <p class="sub">기존 차트는 그대로 두고, 함께 써 보시다가 준비되면 옮기시면 됩니다.</p>
+  <div class="steps">
+    <div class="step"><h3>신청</h3><p>신청서를 보내 주시면 확인 뒤 베타 키와 설치 안내를 메일로 드립니다.</p></div>
+    <div class="step"><h3>설치</h3><p>병원 PC 한 대에 서버를, 진료실·접수실 PC에는 앱만 설치합니다.</p></div>
+    <div class="step"><h3>자료 옮기기</h3><p>지금 차트 회사에서 엑셀·CSV로 받아 앱에 올리면 병원 PC 안에서 옮겨집니다.
+</p></div>
+  </div>
+  <div class="band">
+    <div>
+      <h3>지금 차트에서 자료 옮기기</h3>
+      <p>엑셀·CSV로 받는 방법, 엑셀로 못 내보낼 때(구조 추출 프로그램), 기존 차트 회사의 권리를 지키는 원칙까지 한 곳에.</p>
     </div>
+    <a class="btn primary" href="data.html">자료 옮기기 안내 보기</a>
   </div>
-</div>
+</div></section>
 
-<section id="about">
-  <div class="wrap">
-    <h2>Vetchart.ai는 이런 차트입니다</h2>
-    <p class="sub">실제 동물병원에서 기존 차트와 함께 써 보며 다듬고 있습니다.</p>
-    <div class="grid">
-      <div class="card"><h3>병원 안에 두는 차트</h3><p>클라우드가 아니라 병원 서버 PC에 데이터가 있습니다. 인터넷이 없어도 진료·수납이 되고, 매일 자동으로 백업합니다. 모든 PC 화면에 지금 연결된 서버가 보입니다.</p></div>
-      <div class="card"><h3>SOAP 차트</h3><p>주관·객관 소견, 평가·진단, 처방·처치를 한 화면에. 분류별 문진 템플릿, 체중으로 자동 계산되는 처방 용량, 과거 진료·바이탈 추이·검사 결과를 옆에서 바로 봅니다.</p></div>
-      <div class="card"><h3>영상 뷰어</h3><p>X-ray·초음파 영상(DICOM)을 차트 안에서 바로 봅니다. 확대·밝기 조절·반전·회전, 초음파는 mm로 길이를 잽니다. X-ray 촬영 오더도 차트에서 보냅니다.</p></div>
-      <div class="card"><h3>수납·일 마감</h3><p>보호자 단위 청구서, 분할 결제·취소·환불, 미수와 미수납 구분, 여러 PC에서 동시에 열어도 맞는 금액. 지난 날짜의 수납 내역도 대시보드에서 바로.</p></div>
-      <div class="card"><h3>예방관리</h3><p>종합백신·광견병·심장사상충·외부기생충의 다음 예정일을 자동 계산하고 예약 목록에 올립니다.</p></div>
-      <div class="card"><h3>바로 쓰는 기본값</h3><p>진찰·처치·검사·마취(체중별) 등 기본 수가표와 문진 템플릿이 들어 있어 <b>금액만 고쳐 쓰면</b> 됩니다. 진료비 세부내역서·보험 청구용 서류도 A4로 바로 출력합니다.</p></div>
-      <div class="card"><h3>언제든 내 자료를 꺼내기</h3><p>보호자·동물·진료·청구·결제·예방접종 전체를 엑셀에서 열리는 파일로 언제든 내보냅니다. 그 파일 그대로 다시 가져올 수도 있습니다.</p></div>
-    </div>
-    <h3 class="grp">업무 자동화 <span class="ai">AI</span></h3>
-    <p class="sub" style="margin-bottom:18px">병원 서버 PC에 설치하는 <b>AI 키트</b>가 원장님의 Claude 계정으로 반복 업무를 대신합니다. 차트 앱에 더해 쓰는 추가 기능이며, 공개·발행처럼 되돌리기 어려운 일은 언제나 원장님 확인 뒤에 합니다.</p>
-    <div class="grid">
-      <div class="card auto"><h3>반복 업무 자동화</h3><p>마약류 투약 보고 파일 작성, 부가세 신고 자료 정리, 진료 통계 보고서, 관심 분야 최신 논문 요약 메일처럼 매번 손이 가던 일을 AI가 정리해 드립니다.</p></div>
-      <div class="card auto"><h3>마케팅 자동화</h3><p>치료 사례와 병원 소식으로 블로그 글·카드 이미지·쇼츠 영상 초안을 만들고, 홈페이지 진료 안내도 말 한마디로 고칩니다. 발행은 원장님이 확인한 뒤에.</p></div>
-      <div class="card auto"><h3>업무 매뉴얼 자동화</h3><p>상담 통화를 병원 PC에서 글로 바꾸고(개인정보는 가림) 고객응대 매뉴얼 수정안을 만듭니다. 원장님이 승인하면 모든 PC에서 최신 매뉴얼을 봅니다.</p></div>
-    </div>
-    <div class="notice">
-      <p><b>이용 조건</b> — <b>차트 앱은 Claude 없이도 언제든지 무료</b>로 쓸 수 있습니다. AI 업무 자동화를 쓰려면 원장님이 <b>Claude 유료 구독(최소 Pro 요금제, 월 20달러)</b>에 가입해 구독을 유지하고 계셔야 합니다. 구독 외에 API 요금은 따로 들지 않습니다.</p>
-      <p style="margin-top:8px">AI 기능을 쓸 때 다루는 진료 내용은 원장님의 Claude 계정(Anthropic)에서 처리되며, 그 사용은 각 병원의 판단과 책임입니다. 키트는 보호자 이름·전화를 가리고 차트는 읽기만 하는 등 안전장치를 갖추고 있으며, Claude 설정에서 '모델 개선에 도움(학습 사용)'을 꺼 두시길 권합니다.</p>
-      <p style="margin-top:8px" class="note">OpenAI Codex·Google Gemini CLI로도 운영할 수 있도록 준비하고 있으며, 이 경우 일부 기능은 제한됩니다.</p>
-    </div>
+<!-- 5. 영상 -->
+<section id="video" class="alt"><div class="wrap">
+  <h2>영상으로 보기</h2>
+  <p class="sub">실제 화면으로 5분 안팎. 유튜브 채널 <a href="https://www.youtube.com/@vetchartai" target="_blank" rel="noopener">@vetchartai</a></p>
+  <div class="vids">
+    <a class="vid" href="https://www.youtube.com/watch?v=eXdl29Qwrnc" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/eXdl29Qwrnc/hqdefault.jpg" alt=""><div>1편 · 하루 진료 한눈에</div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=vtV0sSDQMpc" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/vtV0sSDQMpc/hqdefault.jpg" alt=""><div>2편 · X-ray·초음파 오더와 영상</div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=cxxfY1gCYMs" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/cxxfY1gCYMs/hqdefault.jpg" alt=""><div>3편 · 진료비·진료 서류 출력</div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=rlTwACppyTM" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/rlTwACppyTM/hqdefault.jpg" alt=""><div>4편 · 베타테스터 시작하기</div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=8s6VT7r8G8s" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/8s6VT7r8G8s/hqdefault.jpg" alt=""><div>5편 · 휴대폰으로 AI 키트</div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=-9obr5qvrBI" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/-9obr5qvrBI/hqdefault.jpg" alt=""><div>6편 · 기존 차트 자료 옮기기</div></a>
   </div>
-</section>
+</div></section>
 
-<section id="how" class="alt">
-  <div class="wrap">
-    <h2>베타 참여 방법</h2>
-    <p class="sub">신청서를 확인한 뒤 적어 주신 이메일로 설치 안내를 보내 드립니다.</p>
-    <div class="steps">
-      <div class="step"><h3>참여 신청</h3><p>[베타 참여 신청하기] 양식에 동물병원 이름·사업자등록번호(개설자 확인용)·성함·휴대폰·이메일, 지금 쓰는 차트와 DB 파일 형식을 적어 주세요. DB 형식을 모르시면 '모르겠음'을 고르시면 됩니다.</p></div>
-      <div class="step"><h3>설치 안내</h3><p>확인 후 메일로 설치 방법을 안내해 드립니다. 서버 PC 한 대에 설치하고, 진료실·접수실 PC는 프로그램만 설치합니다.</p></div>
-      <div class="step"><h3>엑셀·CSV로 자료 옮기기</h3><p>지금 차트 회사에 자료 내보내기(엑셀·CSV)를 요청하고, 받은 파일을 Vetchart.ai 앱에 올리면 병원 PC 안에서 바로 옮겨집니다. 기존 차트는 그대로 둡니다.</p></div>
-      <div class="step opt"><h3>엑셀로 못 내보낼 때만</h3><p>구조 추출 프로그램으로 <b>DB 구조만</b> 뽑아 제출해 주시면 그 차트의 변환기를 만들어 드립니다. <b>차트 내용은 절대 넣지 마세요.</b></p></div>
-    </div>
-    <div class="cta"><a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe4Z-mmsfCt6PVWQ4gdcZIBaaBVlHQ_UyXo1zPRwe6pqAXX0Q/viewform" target="_blank" rel="noopener">베타 참여 신청하기</a></div>
-    <p class="note">신청 양식은 구글폼으로 열립니다. 신청서의 정보는 베타 참여 확인과 연락에만 씁니다.</p>
-  </div>
-</section>
+<!-- 6. 자주 묻는 질문: 다섯 개만, 나머지는 자료 옮기기 안내로 -->
+<section id="faq"><div class="wrap">
+  <h2>자주 묻는 질문</h2>
+  <p class="sub">&nbsp;</p>
+  <details class="q"><summary>비용이 드나요?</summary>
+    <p>베타 참여, 차트 앱, 자료 옮기기는 무료입니다. 차트 앱은 Claude 구독 없이도 언제든 쓸 수 있습니다.</p></details>
+  <details class="q"><summary>환자 데이터를 가져가나요?</summary>
+    <p>아니요. 차트와 자료 옮기기는 병원 PC 안에서 하고, 데이터는 Vetchart.ai로 오지 않습니다.
+      AI 키트를 쓰시면 그때 다루는 내용은 원장님의 Claude 계정(Anthropic)에서 처리되며, 그 사용은 각 병원의 판단과 책임입니다.</p></details>
+  <details class="q" id="faq-ai"><summary>AI 키트는 무엇이 필요하고, 차트를 바꾸나요?</summary>
+    <p>원장님 본인의 Claude 유료 구독(Pro 이상, 월 20달러)이 필요하고 API 요금은 없습니다.
+      키트는 차트를 읽기만 하고, 쓰는 곳은 진료 메모의 [AI 메모] 하나뿐입니다(S·O·A·P·처방·청구는 바꾸지 않음). 보호자 이름·전화는 가리고 처리하며,
+      Claude 설정에서 '모델 개선에 도움'을 꺼 두시길 권합니다. OpenAI Codex·Google Gemini CLI로도 일부 기능을 쓸 수 있습니다.</p></details>
+  <details class="q"><summary>지금 쓰는 차트는 어떻게 되나요?</summary>
+    <p>그대로 둡니다. 엑셀 내보내기는 차트 회사의 기능을 쓰고, Vetchart.ai는 기존 차트를 고치지 않습니다. 함께 써 보시다가 준비되면 옮기세요.</p></details>
+  <details class="q"><summary>엑셀로 내보낼 수 없는 차트는요?</summary>
+    <p>DB 구조만 뽑는 프로그램으로 변환기를 만들어 드립니다. 차트 내용은 제출하지 않습니다.
+      <a href="data.html#download">구조 추출 프로그램 안내</a></p></details>
+  <p class="note" style="margin-top:16px">질문·오류·기능 요청은 <a href="https://vetchart-board.vercel.app/" target="_blank" rel="noopener">베타 게시판</a>에서 (읽기는 누구나, 글쓰기는 참여 병원).</p>
+</div></section>
 
-<section id="move">
-  <div class="wrap">
-    <h2>자료 옮기기 — 엑셀·CSV가 먼저입니다</h2>
-    <p class="sub">진료 기록은 병원의 것입니다. 옮기는 일은 모두 병원 PC 안에서 하고, 자료가 병원 밖으로 나가지 않습니다.</p>
-    <div class="grid">
-      <div class="card"><h3>1. 차트 회사에 내보내기 요청</h3><p>Vetchart.ai 앱의 '내보내기 요청서'를 차트 회사에 보내면 필요한 표(보호자·동물·진료 기록·청구 항목·결제·예방접종)를 받을 수 있습니다.</p></div>
-      <div class="card"><h3>2. 앱에서 바로 가져오기</h3><p>받은 엑셀·CSV(zip도 가능)를 올리면 표와 칸을 자동으로 짐작하고, 검사한 뒤 한 번에 가져옵니다. 실패하면 아무것도 들어가지 않습니다.</p></div>
-      <div class="card"><h3>3. 안 맞으면 문제 보고서</h3><p>칸이 맞지 않는 부분은 '문제 보고서'로 알려 주세요. 실제 값 없이 칸 이름과 값의 모양만 담깁니다.</p></div>
-    </div>
-    <div class="warnbox"><p><b>엑셀로 내보낼 수 없는 병원만</b> 아래 구조 추출 프로그램을 쓰고, 결과 파일을 [구조 파일 제출] 양식으로 올려 주세요.
-      제출하는 것은 <b>DB 구조(표·칸 이름과 형식, 건수, 값의 모양)</b>뿐입니다. <b>보호자·동물·진료 기록, 엑셀로 내보낸 자료, DB 파일 자체는 절대 제출하지 마세요.</b></p></div>
+<section class="final"><div class="wrap">
+  <h2>함께 다듬어 갈 병원을 찾습니다</h2>
+  <p>써 보시고 불편한 점을 알려 주실 병원을 찾습니다.</p>
+  <div class="cta" style="justify-content:center">
+    <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe4Z-mmsfCt6PVWQ4gdcZIBaaBVlHQ_UyXo1zPRwe6pqAXX0Q/viewform" target="_blank" rel="noopener">베타 참여 신청하기</a>
+    <a class="btn ghost" style="background:transparent;color:#fff;border-color:#fff" href="data.html">자료 옮기기 안내 보기</a>
   </div>
-</section>
+</div></section>
 
-<section id="privacy" class="alt">
-  <div class="wrap">
-    <h2>구조 파일에 들어가는 것과 들어가지 않는 것</h2>
-    <p class="sub">무엇이 들어가는지는 프로그램이 끝난 뒤 열리는 미리보기에서 제출 전에 직접 확인하실 수 있습니다.</p>
-    <table class="cmp">
-      <tr><th class="ok">들어가는 것</th><th class="no">들어가지 않는 것</th></tr>
-      <tr><td>DB 종류·버전, 표와 칸 이름, 칸 형식, 행 수, 표 사이 연결(키)</td><td>보호자 이름·전화번호·주소·이메일</td></tr>
-      <tr><td>비어 있는 비율, 글 길이, 한글·영문·숫자 비율</td><td>동물 이름, 진료 내용, 메모</td></tr>
-      <tr><td>날짜·전화번호처럼 '보이는' 비율, 형식 틀 (<code>####-##-##</code>, <code>가가가</code>)</td><td>직원·수의사 이름, 금액·날짜의 실제 값</td></tr>
-      <tr><td>진료 기록의 성별·종·상태처럼 짧고 자주 나오는 코드 값</td><td>처방·처치·약품·백신 코드표의 내용, 드문 값, 사람·병원 이름처럼 생긴 값, 금액, 사진·파일 내용</td></tr>
-    </table>
-    <p class="note" style="margin-top:14px">DB 접속 비밀번호를 물어볼 수 있습니다. 그 PC에서 접속에만 쓰고 저장하거나 보내지 않습니다. 프로그램은 아무것도 혼자 보내지 않습니다 — 미리보기로 확인한 뒤 원장님이 직접 제출 양식에 올립니다.</p>
-  </div>
-</section>
-
-<section id="rights">
-  <div class="wrap">
-    <h2>자료 보호 원칙 — 기존 차트 회사의 권리를 존중합니다</h2>
-    <p class="sub">진료 기록은 병원의 것입니다. 2026년 5월 한국동물병원협회 요청에 주요 차트 회사들도 "진료데이터 소유권은 동물병원에 있다"고 답했습니다
-      (<a href="https://www.dailyvet.co.kr/news/association/284083" target="_blank" rel="noopener">관련 기사</a>).
-      그와 함께, 차트 회사가 만든 자료와 프로그램은 그 회사의 것입니다. Vetchart.ai는 아래 원칙을 지킵니다.</p>
-    <div class="grid">
-      <div class="card"><h3>공식 내보내기 우선</h3><p>차트 회사가 제공하는 엑셀·CSV 내보내기 파일을 먼저 씁니다. 구조 추출 프로그램은 내보내기를 쓸 수 없을 때만 씁니다.</p></div>
-      <div class="card"><h3>병원이 직접 실행하고 직접 제출합니다</h3><p>추출 프로그램은 원장님이 병원 PC에서 직접 실행하고, 미리보기를 확인한 뒤 제출할지 직접 정합니다. 자동 전송은 없습니다.</p></div>
-      <div class="card"><h3>읽기만, 우회 없음</h3><p>DB를 읽기만 합니다. 차트 프로그램 파일을 분해·복제하지 않고, 차트 회사 서버에 접속하지 않으며, 비밀번호를 풀거나 보호 장치를 우회하지 않습니다.
-        접속은 병원이 아는 계정이나 DB 설치 기본 계정으로만, 물어본 뒤에 합니다.</p></div>
-      <div class="card"><h3>코드표·목록은 가져오지 않습니다</h3><p>처방·처치·약품·백신 코드표, 템플릿처럼 차트 회사가 만들었을 수 있는 자료는 표의 구조만 보고 내용은 남기지 않습니다. 미리보기에 '코드표'로 표시됩니다.</p></div>
-      <div class="card"><h3>옮길 때도 진료 기록만</h3><p>보호자·동물·차트·접종·수납 기록과, 그날 기록된 처치 이름·금액을 옮깁니다. 기존 차트 회사의 코드 체계는 옮기지 않고, Vetchart.ai의 기본 수가표·템플릿은 Vetchart.ai가 따로 만든 것입니다.</p></div>
-      <div class="card"><h3>받은 구조 정보는 변환기에만</h3><p>제출해 주신 구조 정보는 그 차트의 변환기를 만드는 데만 쓰고, 공개·판매하거나 다른 곳에 주지 않습니다. 요청하시면 지웁니다.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="download">
-  <div class="wrap">
-    <div class="dl">
-      <h2>차트 구조 추출 프로그램 — 엑셀로 내보낼 수 없는 병원만</h2>
-      <p style="margin:0">Windows용 · 설치 없이 실행 · 차트 서버 PC에서 진료가 끝난 뒤 실행해 주세요. 끝나면 바탕화면에 구조 정보 zip이 생기고, 미리보기를 확인한 뒤 제출 양식에 그 파일 하나만 올립니다.</p>
-      <p style="margin:0"><b>※ 차트 내용(보호자·동물·진료 기록)은 절대 제출하지 마세요.</b> 구조 정보 zip에는 들어 있지 않습니다.</p>
-      <div class="cta" style="margin-top:6px">
-        <a class="btn primary" href="https://github.com/earthdreamer22/vetchart-extractor/releases/latest/download/VetChart_Extractor.exe">VetChart_Extractor.exe 받기</a>
-        <a class="btn ghost" href="https://docs.google.com/forms/d/e/1FAIpQLScqL4h6jUIdXD8kH9Wuamv8ksYGVd1LTrzUQiR3MVU_eL298Q/viewform" target="_blank" rel="noopener">구조 파일 제출</a>
-      </div>
-      <p class="note" style="color:#cfe7e4;margin:0">서명되지 않은 프로그램이라 Windows가 경고할 수 있습니다 → [추가 정보] → [실행].
-        제출 양식은 파일을 올리기 위해 구글 로그인이 필요합니다.</p>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <h2>자주 묻는 질문</h2>
-    <details><summary>환자 데이터를 가져가나요?</summary><p>아니요. 차트 앱과 자료 옮기기는 병원 PC 안에서 하고, 데이터는 Vetchart.ai로 보내지지 않습니다. 구조 추출 프로그램을 쓰는 경우에도 구조와 값의 '모양'만 제출합니다. AI 기능을 쓰시면 그때 다루는 내용은 원장님의 Claude 계정에서 처리됩니다.</p></details>
-    <details><summary>엑셀로 내보낼 수 있으면 추출 프로그램은 필요 없나요?</summary><p>네. 엑셀·CSV 파일이 있으면 Vetchart.ai 앱에서 바로 옮깁니다. 추출 프로그램은 내보내기를 쓸 수 없는 병원만 씁니다.</p></details>
-    <details><summary>지금 쓰는 차트에 문제가 생기지 않나요?</summary><p>엑셀 내보내기는 차트 회사의 기능을 쓰고, 추출 프로그램은 DB를 읽기만 합니다. 다만 읽는 동안 차트가 잠깐 느려질 수 있어 진료가 끝난 뒤 실행을 권합니다.</p></details>
-    <details><summary>사업자등록번호는 왜 받나요?</summary><p>동물병원 개설자인지 확인하기 위해서입니다. 베타 참여 확인과 연락에만 쓰고, 베타가 끝나거나 요청하시면 지웁니다.</p></details>
-    <details><summary>DB 파일 형식(확장자)을 모르겠어요</summary><p>신청서에서 '모르겠음'을 고르시면 됩니다. 필요하면 확인 방법을 메일로 안내해 드립니다.</p></details>
-    <details><summary>DB 비밀번호를 모르면요?</summary><p>먼저 차트 회사에 엑셀·CSV 내보내기를 요청해 주세요. 차트 회사들은 협회 요청에 데이터 이관 협조를 약속했습니다. 추출 프로그램은 DB 설치 기본 계정으로 접속해 볼지 먼저 물어보고, 비밀번호를 풀거나 보호 장치를 우회하지 않습니다.</p></details>
-    <details><summary>비용이 드나요?</summary><p>베타 참여, 차트 앱, 데이터 옮기기는 무료입니다. 차트 앱은 Claude 구독 없이도 언제든지 쓸 수 있습니다.</p></details>
-    <details><summary>AI 기능을 쓰려면 무엇이 필요한가요?</summary><p>원장님 본인의 Claude 유료 구독(최소 Pro 요금제, 월 20달러)이 필요하고, 구독을 유지하고 계셔야 합니다. 구독 외에 API 요금은 따로 들지 않습니다. 설치와 문제 확인도 원장님 PC의 Claude가 단계별로 안내합니다. OpenAI Codex·Google Gemini CLI로도 운영할 수 있도록 준비 중이며, 이 경우 일부 기능은 제한됩니다.</p></details>
-    <details><summary>베타 게시판은 무엇인가요?</summary><p><a href="https://vetchart-board.vercel.app/" target="_blank" rel="noopener">Vetchart.ai 베타 게시판</a>은 누구나 읽을 수 있고, 글과 댓글은 베타 참여 병원만 씁니다(참여 확정 때 드리는 베타 키로 로그인, 앱 설정 &gt; 베타 참여에서 바로 열림). 질문·오류·기능 요청과 병원마다 키트를 발전시킨 아이디어를 나눕니다. 환자·보호자 개인정보는 올리지 마세요.</p></details>
-    <details><summary>바로 옮겨야 하나요?</summary><p>아니요. 옮긴 뒤에도 기존 차트를 그대로 두고 함께 써 보시면서, 준비가 되면 옮기시면 됩니다.</p></details>
-    <details><summary>어떤 차트를 지원하나요?</summary><p>엑셀·CSV로 내보낼 수 있는 차트라면 어느 것이든 옮길 수 있습니다. 내보내기가 안 되면 Firebird, MS SQL Server, MySQL/MariaDB, PostgreSQL을 쓰는 차트의 구조를 읽어 변환기를 만듭니다.</p></details>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <p><b>개인정보 처리 안내</b> — 참여 신청서(구글폼)로 받는 동물병원 이름·사업자등록번호·성함·휴대폰 번호·이메일·사용 중인 차트는 베타 참여 확인과 연락에만 쓰고, 베타가 끝나거나 요청하시면 지웁니다.
-      구조 정보 파일에는 개인정보가 들어 있지 않습니다.</p>
-    <p>© 2026 Vetchart.ai</p>
-  </div>
-</footer>
+<footer><div class="wrap">
+  <a href="data.html">자료 옮기기 안내 · 자료 보호 원칙 · 구조 추출 프로그램</a><br>
+  개인정보 처리 안내 — 신청서로 받는 동물병원 이름·사업자등록번호(개설자 확인용)·성함·휴대폰·이메일·사용 중인 차트는 베타 참여 확인과 연락에만 쓰고, 베타가 끝나거나 요청하시면 지웁니다.<br>
+  © 2026 Vetchart.ai
+</div></footer>
 </body>
 </html>
